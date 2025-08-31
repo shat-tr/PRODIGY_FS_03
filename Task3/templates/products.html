@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products - LocalStore</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><span class="logo-icon">S</span> LocalStore</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/add_product">Add Product</a>
+            <a href="/cart">&#128722;</a>
+            <a href="/signout">Sign Out ({{username}})</a>
+        </div>
+    </nav>
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <img src="{{ url_for('static', filename=product.img) }}" alt="{{ product.name }}">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.desc }}</p>
+            <span class="price">&#8377;{{ product.price }}</span>
+            <form method="POST" action="/add_to_cart/{{ product.id }}">
+                <button type="submit">Add to Cart</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

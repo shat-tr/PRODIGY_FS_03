@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Product - LocalStore</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="logo"><span class="logo-icon">S</span> LocalStore</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/add_product">Add Product</a>
+        <a href="/signout">Sign Out ({{username}})</a>
+    </div>
+</nav>
+<div class="form-container">
+    <h2>Add New Product</h2>
+    <form action="/add_product" method="post" enctype="multipart/form-data">
+        <input type="text" name="name" placeholder="Product Name" required>
+        <input type="text" name="desc" placeholder="Description" required>
+        <input type="number" name="price" min="1" placeholder="Price" required>
+        <input type="file" name="image" accept="image/*" required>
+        <button class="cta shop" type="submit">Add Product</button>
+    </form>
+</div>
+</body>
+</html>

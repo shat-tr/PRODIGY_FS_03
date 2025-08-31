@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LocalStore</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><span class="logo-icon">S</span> LocalStore</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            {% if logged_in %}
+                <a href="/products">Products</a>
+                <a href="/cart">&#128722;</a>
+                <a href="/add_product">Add Product</a>
+                <a href="/signout">Sign Out ({{username}})</a>
+            {% else %}
+                <a href="/signin">Sign In</a>
+                <a href="/signup" class="signup-btn">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+    <div class="welcome">
+        <h1>Welcome to <span class="brand-name">LocalStore</span></h1>
+        <p>
+            Discover amazing products from your local community. Browse, shop, and support local businesses all in one place.
+        </p>
+        <div class="cta-buttons">
+            <a href="/products" class="cta shop">Shop Now</a>
+            <a href="/signup" class="cta join">Join Today</a>
+        </div>
+    </div>
+</body>
+</html>
